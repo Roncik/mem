@@ -10,5 +10,8 @@ public:
 	Patternscan() : Parameter(short_name, name, arg_count) {}
 
 	virtual void handler() override;
+
+private:
+	std::vector<uint8_t> parsePattern(const char* patternStr);
 };
 

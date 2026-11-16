@@ -51,7 +51,7 @@ void Patternscan::handler()
 	//pattern mask(xxx????xx)
 	const char* pattern_mask = arguments[3];
 
-	std::uintptr_t result = PatternScanner::Ex_Scan(handle, pattern_bytes.data(), pattern_mask, module_base, module_base + module_size);
+	std::uintptr_t result = PatternScanner::scan_range(handle, pattern_bytes.data(), pattern_mask, module_base, module_base + module_size);
 	if (!result)
 	{
 		std::cerr << "Pattern was not found in the given module\n";
@@ -59,4 +59,34 @@ void Patternscan::handler()
 	}
 
 	std::cout << "Pattern found at: " << result << '\n';
+}
+
+std::vector<uint8_t> Patternscan::parsePattern(const char* patternStr)
+{
+	//3 possible formats:
+	// 0x01,0x00,0x20,0x40 | "0x01,0x00,0x20,0x40"
+	// "01 ? 20 40"
+	// \x01\x00\x20\x40 | "\x01\x00\x20\x40"
+
+	//get rid of the enclosing ""
+	std::string_view sv;
+	if (patternStr[0] == '\"')
+		sv = std::string_view(&patternStr[1], strlen(patternStr) - 2);
+	else
+		sv = std::string_view(patternStr);
+
+	const auto& not_found = std::string_view::npos;
+
+	if (sv.find("\\x") != not_found)
+	{
+		//option 3
+	}
+	else if (sv.find("0x") != not_found)
+	{
+		//option 1
+	}
+	else
+	{
+		//option 2
+	}
 }
