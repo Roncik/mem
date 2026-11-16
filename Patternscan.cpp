@@ -58,11 +58,13 @@ void Patternscan::handler()
 		return;
 	}
 
-	std::cout << "Pattern found at: " << result << '\n';
+	std::cout << "Pattern found at: " << std::hex << "0x" << result << '\n';
 }
 
 std::vector<uint8_t> Patternscan::parsePattern(const char* patternStr)
 {
+	std::vector<uint8_t> output{};
+	
 	//3 possible formats:
 	// 0x01,0x00,0x20,0x40 | "0x01,0x00,0x20,0x40"
 	// "01 ? 20 40"
@@ -89,4 +91,6 @@ std::vector<uint8_t> Patternscan::parsePattern(const char* patternStr)
 	{
 		//option 2
 	}
+
+	return output;
 }
