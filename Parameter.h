@@ -2,9 +2,9 @@
 class Parameter
 {
 protected:
-	char short_name{};
-	std::string name{};
-	int num_of_arguments{};
+	const char short_name{};
+	const char* name{};
+	const int num_of_arguments{};
 	std::vector<const char*> arguments{}; //arguments here are strings not literal bytes
 
 	Parameter(char short_name, const char* name, int num_of_arguments) : short_name{ short_name }, name{ name }, num_of_arguments{ num_of_arguments } {}
