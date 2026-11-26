@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "PatternScanner.h"
 
-uintptr_t PatternScanner::scan_range(const HANDLE& handle, const uint8_t* pattern, const char* mask, const uintptr_t begin, const uintptr_t end, const size_t bufferSize)
+uintptr_t PatternScanner::scan_range(const HANDLE& handle, const uint8_t* pattern, const char* mask, const uintptr_t begin, const uintptr_t end, size_t bufferSize)
 {
 	//check whether memory boundaries are readable
 	if (char byte{}; !ReadProcessMemory(handle, reinterpret_cast<void*>(begin), &byte, 1, nullptr) ||
@@ -11,10 +11,22 @@ uintptr_t PatternScanner::scan_range(const HANDLE& handle, const uint8_t* patter
 		return NULL;
 	}
 
-	std::vector<std::uint8_t> buffer{};
-	buffer.reserve(bufferSize);
+	bufferSize = min(bufferSize, end - begin + 1);
+	if (!bufferSize || end < begin)
+	{
+		std::cerr << "Invalid address range for pattern scan passed\n";
+		return NULL;
+	}
 
 	const size_t patternLen = strlen(mask);
+	if (bufferSize < patternLen)
+	{
+		std::cerr << "Passed pattern cannot fit in the buffer\n";
+		return NULL;
+	}
+
+	std::vector<std::uint8_t> buffer{};
+	buffer.reserve(bufferSize);
 
 	for (size_t chunk_start{ begin }; chunk_start <= end; chunk_start += bufferSize - patternLen)
 	{
