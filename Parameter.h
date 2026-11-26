@@ -7,7 +7,11 @@ protected:
 	const int num_of_arguments{};
 	std::vector<const char*> arguments{}; //arguments here are strings not literal bytes
 
-	Parameter(char short_name, const char* name, int num_of_arguments) : short_name{ short_name }, name{ name }, num_of_arguments{ num_of_arguments } {}
+	Parameter(char short_name, const char* name, int num_of_arguments) : short_name{ short_name }, name{ name }, 
+		num_of_arguments{ num_of_arguments } 
+	{
+		arguments.reserve(num_of_arguments);
+	}
 	Parameter(char short_name, const char* name) : Parameter(short_name, name, 0) {}
 	Parameter(char short_name) : Parameter(short_name, nullptr) {}
 
