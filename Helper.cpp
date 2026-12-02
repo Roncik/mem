@@ -39,5 +39,5 @@ std::ofstream Helper::CreateTimestampedFile(std::string* outPath, const std::fil
 
 bool Helper::isValidHandle(const HANDLE& handle)
 {
-    return handle && handle != nullptr && handle != INVALID_HANDLE_VALUE;
+    return handle != nullptr && handle != INVALID_HANDLE_VALUE && WaitForSingleObject(handle, 0) == WAIT_TIMEOUT;
 }
