@@ -4,9 +4,13 @@
 
 DWORD Parameter::parse_pid(const char* arg)
 {
-	DWORD PID{};
-	//check whether arg1 is a PID or process name
 	std::string_view sv{ arg };
+	static std::unordered_map<std::string_view, DWORD> pids{}; //arg to pid
+	
+	DWORD PID{ pids[sv] };
+	if (PID)
+		return PID;
+	//check whether arg1 is a PID or process name
 	if (sv.find(".exe") != std::string_view::npos)
 	{
 		//process name
@@ -28,6 +32,7 @@ DWORD Parameter::parse_pid(const char* arg)
 		}
 	}
 
+	pids[sv] = PID;
 	return PID;
 }
 
