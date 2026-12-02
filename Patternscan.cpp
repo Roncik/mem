@@ -41,11 +41,9 @@ void Patternscan::handler()
 	std::string pattern_mask{};
 	std::stringstream ss;
 	ss << arguments[2];
-	while (ss.good())
+	std::string entry{};
+	while (ss >> entry)
 	{
-		std::string entry;
-		std::getline(ss, entry, ' ');
-		
 		//check whether byte or wildcard
 		if (entry[0] == '?')
 		{
