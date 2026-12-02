@@ -20,8 +20,9 @@ void Help::handler()
 	std::cout << "Get base of a specific module within a process:\n -b, --base | Syntax: \"mem -b [PID/processName] [ModuleName]\" |\n"
 		<< "Example:\nmem -b explorer.exe ntdll.dll\nName: ntdll.dll | Base : 0x7fffafe40000 | Size : 0x269000\n\n";
 
-	std::cout << "Scan for a byte pattern:\n -p, --pattern | Syntax: \"mem -p [PID/processName] [ModuleName] [Pattern] [PatternMask]\" |\n"
-		<< "Example:\nmem -p explorer.exe explorer.exe 0x10,0x20,0x30,0x40 xx?x\nPattern found at : 0x7ff72eba7113\n\n";
+	std::cout << "Scan for a byte pattern:\n -p, --pattern | Syntax: \"mem -p [PID/processName] [ModuleName] [Pattern]\" |\n"
+		<< "Example:\nmem -p cmd.exe msvcrt.dll \"BC 6E 00 00 ? ? 09\" \nPattern found at: 0x7ffc7a81018c\n"
+		<< "mem -p cmd.exe msvcrt.dll \"BC 6E 00 00 ?? ?? 09\" \nPattern found at: 0x7ffc7a81018c\n\n";
 
 	std::cout << "PS:\n";
 	std::cout << " - Argument parser is written in a way that you can chain options\n   for example: "

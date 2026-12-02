@@ -37,21 +37,30 @@ void Patternscan::handler()
 	const auto& module_base = module.first;
 	const auto& module_size = module.second;
 
-	//pattern (0x10,0x20,0x30)
+	//pattern ("0B A3 90 B5 F1 ?? ?? ?? ?? C3 C3 C3 80 90" / "0B A3 90 B5 F1 ? ? ? ? C3 C3 C3 80 90")
 	std::vector<std::uint8_t> pattern_bytes{};
+	std::string pattern_mask{};
 	std::stringstream ss;
 	ss << arguments[2];
 	while (ss.good())
 	{
 		std::string entry;
-		std::getline(ss, entry, ',');
-		pattern_bytes.push_back(static_cast<std::uint8_t>(std::stoul(entry, nullptr, 16)));
+		std::getline(ss, entry, ' ');
+		
+		//check whether byte or wildcard
+		if (entry[0] == '?')
+		{
+			pattern_mask.push_back('?');
+			pattern_bytes.push_back(0);
+		}
+		else
+		{
+			pattern_mask.push_back('x');
+			pattern_bytes.push_back(static_cast<std::uint8_t>(std::stoul(entry, nullptr, 16)));
+		}
 	}
 
-	//pattern mask(xxx????xx)
-	const char* pattern_mask = arguments[3];
-
-	std::uintptr_t result = PatternScanner::scan_range(handle, pattern_bytes.data(), pattern_mask, module_base, module_base + module_size - 1);
+	std::uintptr_t result = PatternScanner::scan_range(handle, pattern_bytes.data(), pattern_mask.c_str(), module_base, module_base + module_size - 1);
 	if (!result)
 	{
 		std::cerr << "Pattern was not found in the given module\n";
@@ -59,38 +68,4 @@ void Patternscan::handler()
 	}
 
 	std::cout << "Pattern found at: " << std::hex << "0x" << result << '\n';
-}
-
-std::vector<uint8_t> Patternscan::parsePattern(const char* patternStr)
-{
-	std::vector<uint8_t> output{};
-	
-	//3 possible formats:
-	// 0x01,0x00,0x20,0x40 | "0x01,0x00,0x20,0x40"
-	// "01 ? 20 40"
-	// \x01\x00\x20\x40 | "\x01\x00\x20\x40"
-
-	//get rid of the enclosing ""
-	std::string_view sv;
-	if (patternStr[0] == '\"')
-		sv = std::string_view(&patternStr[1], strlen(patternStr) - 2);
-	else
-		sv = std::string_view(patternStr);
-
-	const auto& not_found = std::string_view::npos;
-
-	if (sv.find("\\x") != not_found)
-	{
-		//option 3
-	}
-	else if (sv.find("0x") != not_found)
-	{
-		//option 1
-	}
-	else
-	{
-		//option 2
-	}
-
-	return output;
 }
