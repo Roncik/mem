@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "Read.h"
 #include "Process.h"
-#include "UHANDLE.h"
 #include "Helper.h"
 
 void Read::handler()
@@ -19,7 +18,7 @@ void Read::handler()
 		return;
 	}
 
-	UHANDLE handle{ Process::OpenProcessAllAccess(PID) };
+	HANDLE handle{ Process::OpenProcessAllAccess(PID) };
 
 	if (!handle)
 	{

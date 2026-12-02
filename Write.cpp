@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "Write.h"
-#include "UHANDLE.h"
 #include "Process.h"
 
 void Write::handler()
@@ -18,7 +17,7 @@ void Write::handler()
 		return;
 	}
 
-	UHANDLE handle{ Process::OpenProcessAllAccess(PID) };
+	HANDLE handle{ Process::OpenProcessAllAccess(PID) };
 	if (!handle)
 	{
 		std::cerr << "Failed to obtain the process handle\n";

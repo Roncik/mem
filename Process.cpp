@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Process.h"
+#include "Helper.h"
 
 bool Process::GetPidByProcessName(std::string_view process_name, DWORD& output)
 {
@@ -33,7 +34,17 @@ bool Process::GetPidByProcessName(std::string_view process_name, DWORD& output)
 
 HANDLE Process::OpenProcessAllAccess(DWORD PID)
 {
-	return OpenProcess(PROCESS_ALL_ACCESS, FALSE, PID);
+    static std::unordered_map<DWORD, HANDLE> handles{}; // PID to HANDLE
+
+    auto handle = handles[PID];
+
+    if (!Helper::isValidHandle(handle))
+    {
+        handle = OpenProcess(PROCESS_ALL_ACCESS, FALSE, PID);
+        handles[PID] = handle;
+    }
+
+    return handle;
 }
 
 std::uintptr_t Process::GetModuleBaseAddress(DWORD processId, std::string_view moduleName, size_t* outSize)

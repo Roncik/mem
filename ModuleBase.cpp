@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "ModuleBase.h"
-#include "UHANDLE.h"
 #include "Process.h"
 
 void ModuleBase::handler()
@@ -18,7 +17,7 @@ void ModuleBase::handler()
 		return;
 	}
 
-	UHANDLE handle{ Process::OpenProcessAllAccess(PID) };
+	HANDLE handle{ Process::OpenProcessAllAccess(PID) };
 	if (!handle)
 	{
 		std::cerr << "Failed to obtain the process handle\n";

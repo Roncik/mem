@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "Patternscan.h"
 #include "Process.h"
-#include "UHANDLE.h"
 #include "PatternScanner.h"
 
 void Patternscan::handler()
@@ -19,7 +18,7 @@ void Patternscan::handler()
 		return;
 	}
 
-	UHANDLE handle{ Process::OpenProcessAllAccess(PID) };
+	HANDLE handle{ Process::OpenProcessAllAccess(PID) };
 	if (!handle)
 	{
 		std::cerr << "Failed to obtain the process handle\n";

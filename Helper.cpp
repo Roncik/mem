@@ -36,3 +36,8 @@ std::ofstream Helper::CreateTimestampedFile(std::string* outPath, const std::fil
 
     return std::ofstream(path, std::ios::out | std::ios::binary);
 }
+
+bool Helper::isValidHandle(const HANDLE& handle)
+{
+    return handle && handle != nullptr && handle != INVALID_HANDLE_VALUE;
+}
