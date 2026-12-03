@@ -10,11 +10,17 @@ DWORD Parameter::parse_pid(const char* arg)
 	DWORD PID{ pids[sv] };
 	if (PID)
 		return PID;
+
 	//check whether arg1 is a PID or process name
-	if (sv.find(".exe") != std::string_view::npos)
+	if (auto pos = sv.find("."); pos != std::string_view::npos)
 	{
+		std::string lowcaseExtension{ sv };
+		auto a = lowcaseExtension.begin() + pos + 1;
+		std::transform(lowcaseExtension.begin() + pos, lowcaseExtension.end(), lowcaseExtension.begin() + pos, 
+			[](auto c) { return std::tolower(c); });
+		
 		//process name
-		Process::GetPidByProcessName(sv, PID);
+		Process::GetPidByProcessName(lowcaseExtension, PID);
 		if (!PID)
 		{
 			std::cerr << "Couldn't find PID of this process name\n";

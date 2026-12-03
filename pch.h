@@ -15,6 +15,7 @@
 #include <iomanip>
 #include <random>
 #include <filesystem>
+#include <algorithm>
 
 #define PCH_H
 #endif
